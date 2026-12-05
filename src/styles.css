@@ -1,0 +1,1695 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f6f2ea;
+  --surface: #fffdf8;
+  --ink: #1f1c17;
+  --muted: #6b645a;
+  --line: #e6ddcf;
+  --accent: #b4432c;
+  --accent-ink: #ffffff;
+  --accent-soft: #f4e2da;
+  --ring: rgba(180, 67, 44, 0.38);
+  --shadow: 0 1px 2px rgba(60, 40, 20, 0.06), 0 12px 32px -12px rgba(60, 40, 20, 0.18);
+  /* Pale tints of the accent: the shading behind opened words and layers. */
+  --t1: #faf0ea;
+  --t2: #f5e5dd;
+  --t4: #eccec5;
+  --sans:
+    system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC",
+    "Source Han Sans SC", sans-serif;
+  --serif:
+    "Songti SC", "STSong", "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", "Source Han Serif CN",
+    var(--sans);
+  --radius: 16px;
+  --wall-size: 20px;
+  /* The mark's second colour: a pale version of the accent. */
+  --mark-soft: #dfa594;
+  /* One type scale for every layout, roughly a major third. */
+  --fs-0: 13px;
+  --fs-1: 15px;
+  --fs-2: 17px;
+  --fs-3: 20px;
+  --fs-4: 24px;
+  --fs-5: 30px;
+  --fs-6: 38px;
+  --fs-7: 48px;
+  --fs-8: 60px;
+  --fs-9: 76px;
+  --fs-10: 96px;
+  /* How far the loop list indents under the word it starts from. */
+  --from: 3.5em;
+}
+
+html[lang="en"] {
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --from: 6.5em;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141317;
+    --surface: #1c1b20;
+    --ink: #ece8e1;
+    --muted: #a39c92;
+    --line: #2f2d34;
+    --accent: #f08a6e;
+    --accent-ink: #1c1b20;
+    --accent-soft: #3e2d2c;
+    --ring: rgba(240, 138, 110, 0.45);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 16px 40px -16px rgba(0, 0, 0, 0.6);
+    --t1: #33292b;
+    --t2: #403131;
+    --t4: #59413d;
+    --mark-soft: #9b5a4c;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px / 1.65 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--line);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Hidden means gone: not drawn, not in the way of a click, whatever a layout rule says. */
+[hidden] {
+  /* biome-ignore lint/complexity/noImportantStyles: it has to beat every display rule */
+  display: none !important;
+}
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 50;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+/* Masthead */
+
+.masthead {
+  margin-bottom: 30px;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* The name in the book face, the way a dictionary spine sets it. */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.32em;
+  min-width: 0;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(30px, 6.4vw, 44px);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.mark {
+  flex: none;
+  width: var(--mark-size, 1em);
+  height: var(--mark-size, 1em);
+  overflow: visible;
+}
+
+.mark .s-accent {
+  stroke: var(--accent);
+}
+.mark .s-soft {
+  stroke: var(--mark-soft);
+}
+.mark .s-paper {
+  stroke: var(--bg);
+}
+.mark .f-accent {
+  fill: var(--accent);
+}
+.mark .f-soft {
+  fill: var(--mark-soft);
+}
+.mark .f-paper {
+  fill: var(--bg);
+}
+
+.lang-switch {
+  flex: none;
+  padding: 6px 2px;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: var(--fs-1);
+  text-decoration: none;
+}
+
+.lang-switch:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.lede {
+  margin: 16px 0 0;
+  max-width: 34em;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+/* One quiet line for readers whose browser is not set to Chinese. Off by default. */
+.lang-hint {
+  display: none;
+}
+
+html[data-hint="en"] .lang-hint {
+  position: relative;
+  display: block;
+  margin: 0;
+  padding: 9px 52px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font:
+    14px / 1.45 system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  text-align: center;
+}
+
+.lang-hint a {
+  color: var(--ink);
+}
+
+.lang-hint-close {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--muted);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.lang-hint-close:hover {
+  color: var(--ink);
+}
+
+/* Input */
+
+.ask {
+  margin-bottom: 28px;
+}
+
+.field {
+  display: flex;
+  gap: 10px;
+}
+
+.field input {
+  flex: 1;
+  min-width: 0;
+  height: 54px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: 18px;
+  box-shadow: var(--shadow);
+  transition: border-color 0.15s;
+}
+
+.field input::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--ring);
+}
+
+.field input[aria-invalid="true"] {
+  border-color: var(--accent);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    transform 0.1s;
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn.primary:hover:not(:disabled) {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn.ghost {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.btn.ghost:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.btn:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.field .btn {
+  height: 54px;
+  min-width: 7.4em;
+  border-radius: var(--radius);
+  font-size: 17px;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.hint {
+  min-height: 1.65em;
+  margin: 10px 2px 6px;
+  color: var(--accent);
+  font-size: 15px;
+}
+
+.hint.quiet {
+  color: var(--muted);
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.examples-label {
+  color: var(--muted);
+  font-size: 14px;
+  margin-right: 2px;
+}
+
+.chip {
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 15px;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
+}
+
+.chip:hover {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+/* A static sample under the input, until the first real result */
+
+.demo {
+  width: 100%;
+  margin: 8px 0 48px;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.demo-layers {
+  font-size: 18px;
+  line-height: 1.85;
+}
+
+/* Result */
+
+.result {
+  margin: 8px 0 56px;
+}
+
+.stats {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 0.7fr 1.3fr 0.8fr 1.2fr;
+  gap: 4px 12px;
+  margin: 0 -8px;
+  padding: 12px 8px 10px;
+  background: var(--bg);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.stat {
+  min-width: 0;
+}
+
+.stat dt {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.stat dd {
+  margin: 0;
+  font-size: clamp(19px, 3.6vw, 26px);
+  font-weight: 650;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  /* "宇宙年龄的 3.2 × 10⁴⁵ 倍" is long; it wraps rather than being cut off. */
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.exact {
+  margin: 10px 2px 14px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* The layers note, then how tall the whole text would stand on paper, in both views. */
+.exact p {
+  margin: 0;
+}
+
+/* The box the view scrolls in, with the sentence pinned to its top. */
+.wall-box {
+  position: relative;
+  max-height: max(420px, min(calc(100dvh - 260px), 820px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  scrollbar-width: thin;
+}
+
+/* Opening a shared link: hold the box's space until the dictionary arrives. */
+.arriving .wall-box {
+  height: max(420px, min(calc(100dvh - 260px), 820px));
+}
+
+.sentence {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin: 0;
+  padding: 14px 20px 12px;
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px dashed var(--line);
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.sentence-line {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.sentence button {
+  /* single characters still get a 24px target */
+  min-width: 24px;
+  padding: 0 3px;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.sentence button:hover {
+  background: var(--t2);
+}
+
+.sentence span {
+  color: var(--muted);
+}
+
+/* Layers: how much of the newest layer each word of the sentence grew into. */
+.share-n {
+  margin: 0 0.4em 0 0;
+  font-family: var(--sans);
+  font-size: 0.5em;
+  font-weight: 500;
+  letter-spacing: 0;
+  vertical-align: 0.7em;
+  font-variant-numeric: tabular-nums;
+}
+
+.shares {
+  display: flex;
+  gap: 2px;
+  height: 6px;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 3px;
+}
+
+.shares .seg {
+  flex-basis: 0;
+  min-width: 0;
+}
+
+.shares .seg.a {
+  background: var(--accent);
+}
+
+.shares .seg.b {
+  background: var(--mark-soft);
+}
+
+.shares .seg.leaf {
+  background: var(--line);
+}
+
+.view {
+  padding: 16px 20px 22px;
+  font-size: var(--wall-size);
+  line-height: 1.95;
+  overflow-wrap: anywhere;
+  cursor: default;
+}
+
+/* Long views come in parts; the browser skips laying out the ones off screen. Only their height is guessed. */
+.view .part {
+  content-visibility: auto;
+  contain-intrinsic-inline-size: none;
+}
+
+::highlight(word) {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.tail {
+  margin: 0;
+  padding: 0 20px 22px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* Layers view (also the sample on the first screen) */
+
+.layer {
+  padding: 14px 0 16px;
+  border-top: 1px solid var(--line);
+}
+
+.layer:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.layer:last-child {
+  padding-bottom: 0;
+}
+
+.layer-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.layer-k {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.layer.newest .layer-k {
+  color: var(--accent);
+}
+
+.layer-text {
+  margin: 0;
+}
+
+/* Older layers step back: smaller, grey, two lines unless opened. */
+.layer.old .layer-text {
+  color: var(--muted);
+  font-size: min(var(--wall-size), 16px);
+  line-height: 1.8;
+}
+
+.layer.folded:not(.open) .layer-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.layer-tail {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 13px;
+}
+
+.layer.folded:not(.open) .layer-tail {
+  display: none;
+}
+
+.layer-toggle {
+  margin: 2px 0 0 -4px;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--accent);
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+.layer-toggle:hover {
+  text-decoration: underline;
+}
+
+/* Each word of the sentence colours what it grew into; neighbours alternate tint and underline. */
+.layers .from {
+  border-radius: 0.2em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.layers .from.a {
+  background: var(--t1);
+}
+
+.layers .from.b {
+  text-decoration: underline;
+  text-decoration-color: var(--t4);
+  text-decoration-thickness: 0.12em;
+  text-underline-offset: 0.32em;
+}
+
+.layer.fresh {
+  animation: arrive 0.5s ease-out both;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Telescopic view */
+
+.tele {
+  line-height: 2.05;
+}
+
+.tele .tw {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0.2em;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.3em;
+}
+
+.tele .tw:hover {
+  background: var(--t1);
+  text-decoration-style: solid;
+}
+
+.tele .run {
+  border-radius: 0.25em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Levels alternate between two light tints, so the edges show without the text getting dark. */
+.tele .run.l1,
+.tele .run.l3,
+.tele .run.l5 {
+  background: var(--t1);
+}
+.tele .run.l2,
+.tele .run.l4,
+.tele .run.l6 {
+  background: var(--t2);
+}
+
+/* The word an opened passage replaced, small, at its start: click to put it back. */
+.tele .fold {
+  margin: 0 0.2em 0 0.05em;
+  padding: 0.1em 0.2em;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--accent);
+  font: 500 0.56em / 1 var(--sans);
+  letter-spacing: 0;
+  vertical-align: 0.7em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tele .fold:hover {
+  background: var(--surface);
+  text-decoration: line-through;
+  opacity: 1;
+}
+
+/*
+ * The depth buttons get pressed over and over, so they stay put: on a phone a
+ * bar fixed to the bottom of the screen that never moves as the text grows,
+ * with the choice of display just above them.
+ */
+.controls {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 6;
+  display: grid;
+  grid-template-columns: auto minmax(0, 480px);
+  justify-content: center;
+  gap: 8px 10px;
+  padding: 10px max(16px, env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+
+.has-result .page {
+  padding-bottom: calc(150px + env(safe-area-inset-bottom));
+}
+
+.controls .big {
+  height: 52px;
+  font-size: 18px;
+}
+
+@media (min-width: 720px) {
+  .controls {
+    grid-template-columns: auto minmax(0, 340px);
+  }
+}
+
+.controls .ghost {
+  height: 52px;
+}
+
+/* Two ways to show the text, side by side, the one in use filled in. */
+.view-switch {
+  grid-column: 1 / -1;
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.view-switch .seg {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 30px;
+  padding: 0 10px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--muted);
+  font: 600 15px / 1.2 var(--sans);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.view-switch .seg:hover {
+  color: var(--ink);
+}
+
+.view-switch .seg[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+/* A narrow phone: both labels still share the bar, and wrap rather than run off the screen. */
+@media (max-width: 400px) {
+  .controls .big,
+  .controls .ghost {
+    min-width: 0;
+    padding: 0 12px;
+    font-size: 16px;
+    white-space: normal;
+    line-height: 1.2;
+    text-align: center;
+  }
+}
+
+.ends {
+  margin-top: 28px;
+}
+
+.ends h2 {
+  margin: 0 0 4px;
+  font-family: var(--serif);
+  font-size: 24px;
+  letter-spacing: 0.04em;
+}
+
+.ends-lede {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.cycles {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+/* The word, then its loop; a long loop wraps under its first hop, not under the word. */
+.cycles li {
+  display: grid;
+  grid-template-columns: minmax(var(--from), max-content) minmax(0, 1fr) auto;
+  column-gap: 10px;
+  align-items: baseline;
+  padding: 12px 2px;
+  border-bottom: 1px solid var(--line);
+  font-size: 17px;
+}
+
+.cycles .from {
+  font-family: var(--serif);
+  font-weight: 700;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+
+.cycles .path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 6px;
+  min-width: 0;
+}
+
+.cycles .hop {
+  padding: 0 2px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+}
+
+.cycles .hop:hover {
+  color: var(--accent);
+}
+
+.cycles .arrow,
+.cycles .none {
+  color: var(--muted);
+}
+
+/* After a loop: draw it as a share image. */
+.cycles .loop-image {
+  align-self: center;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.cycles .loop-image:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.share {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  gap: 10px;
+  margin-top: 28px;
+}
+
+#share .btn {
+  min-width: 0;
+  padding: 0 12px;
+  white-space: normal;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* A text longer than a file holds: said under the buttons, before anyone downloads. */
+.file-cap {
+  grid-column: 1 / -1;
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: var(--fs-1);
+  line-height: 1.6;
+}
+
+.file-cap strong {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.footer {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.footer p {
+  margin: 0 0 10px;
+  max-width: 48em;
+}
+
+/* A word's entry: docked in the rail on desktop, a bottom sheet on a phone. */
+
+.dock {
+  position: relative;
+  background: var(--surface);
+}
+
+.dock.enter {
+  animation: arrive 0.22s ease-out both;
+}
+
+.dock-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--muted);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.dock-close:hover {
+  color: var(--ink);
+}
+
+.entry-word,
+.dock-title {
+  margin: 0 40px 6px 0;
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+}
+
+.dock-title {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.entry-def {
+  margin: 0 0 10px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.entry-meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.badge {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0;
+  vertical-align: 0.1em;
+}
+
+.dock-img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(34vh, 320px);
+  margin: 0 auto 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fffdf8;
+}
+
+.dock-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* biome-ignore lint/style/noDescendingSpecificity: sizes only; the :active scale above still applies */
+.dock-actions .btn {
+  height: 40px;
+  font-size: var(--fs-1);
+}
+
+/* Share image on a phone */
+
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(20, 16, 12, 0.55);
+}
+
+.sheet-card {
+  width: min(460px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 18px;
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.sheet-title {
+  margin: 0 0 12px;
+  font-size: 17px;
+}
+
+.sheet-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 62vh;
+  object-fit: contain;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #fffdf8;
+}
+
+.sheet-hint {
+  margin: 12px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.sheet-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(136px + env(safe-area-inset-bottom));
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 14px;
+  line-height: 1.45;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, 8px);
+  transition:
+    opacity 0.2s,
+    transform 0.2s,
+    visibility 0s 0.2s;
+}
+
+.toast.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+
+.toast.show.has-action {
+  padding-right: 8px;
+  pointer-events: auto;
+}
+
+.toast-action {
+  flex: none;
+  height: 34px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: 600 14px / 1 var(--sans);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* Phones and narrow windows: one column, the page scrolls, the entry is a bottom sheet. */
+@media (max-width: 1023.98px) {
+  /* The telescopic view has no note; on a phone it would only leave a gap. */
+  #s-exact:empty {
+    display: none;
+  }
+
+  .page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: clamp(28px, 7vw, 64px) clamp(16px, 4vw, 40px) 28px;
+  }
+
+  .rail {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+  }
+
+  .dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    max-width: 760px;
+    max-height: min(52dvh, 420px);
+    margin: 0 auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 18px max(20px, env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom))
+      max(20px, env(safe-area-inset-left));
+    border: 1px solid var(--line);
+    border-bottom: 0;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -12px 32px -12px rgba(40, 24, 12, 0.28);
+  }
+
+  /* Room under the page, so the tapped word can always scroll above the sheet. */
+  .sheet-open .page {
+    padding-bottom: calc(var(--sheet-room, 0px) + 24px);
+  }
+}
+
+@media (max-width: 560px) {
+  .stats {
+    grid-template-columns: 1fr 1.6fr;
+  }
+  .field .btn {
+    /* wide enough for 词典装订中, so the label change does not move anything */
+    min-width: 7em;
+    padding: 0 14px;
+  }
+  .demo {
+    padding: 16px 16px 18px;
+  }
+  .demo-layers {
+    font-size: 17px;
+  }
+  .sentence {
+    padding: 12px 16px 10px;
+    font-size: 20px;
+  }
+  .view {
+    padding: 14px 16px 18px;
+  }
+  .tail {
+    padding: 0 16px 18px;
+  }
+}
+
+@media (hover: none) {
+  .sheet-actions #sheet-download {
+    display: none;
+  }
+}
+
+/* Touch: the small markers get a bigger target. Inline padding does not move the lines. */
+@media (pointer: coarse) {
+  .tele .fold {
+    padding-block: 0.6em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer.fresh,
+  .dock.enter {
+    animation: none;
+  }
+  .btn,
+  .chip,
+  .toast,
+  .field input {
+    transition: none;
+  }
+}
+
+/* Translucent variants where color-mix() exists; the plain colors above are the fallback. */
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+  .tele .tw {
+    text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent);
+  }
+  a {
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  }
+  .stats {
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+  }
+  .controls {
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
+  }
+  .sentence {
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+  }
+  .btn.primary:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--accent) 88%, var(--ink));
+  }
+}
+
+/* Shared link still loading: what sits below the text waits, so nothing gets pushed around. */
+.arriving .ends,
+.arriving .share,
+.arriving .footer {
+  display: none;
+}
+
+/* English: five numbers, no letter-spacing, and words that break only between words. */
+html[lang="en"] .stats {
+  grid-template-columns: 0.55fr 1.25fr 0.7fr 1.25fr 1.1fr;
+}
+
+html[lang="en"] .brand {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+html[lang="en"] .sentence,
+html[lang="en"] .ends h2,
+html[lang="en"] .entry-word,
+html[lang="en"] .dock-title {
+  letter-spacing: 0;
+}
+
+html[lang="en"] .view {
+  overflow-wrap: break-word;
+}
+
+html[lang="en"] .sentence button {
+  padding: 0 1px;
+}
+
+@media (max-width: 560px) {
+  html[lang="en"] .stats {
+    grid-template-columns: 0.6fr 1.3fr 0.9fr;
+  }
+  html[lang="en"] .stat:nth-child(4) {
+    grid-column: span 2;
+  }
+}
+
+/*
+ * Desktop: the rail on the left holds the name, the box, the numbers, the
+ * depth buttons and, docked at its bottom, the entry of the last word clicked.
+ * The text gets the rest of the screen and never has anything laid over it.
+ * The rail scrolls by itself; the depth buttons stick to its edge so they are
+ * always in reach.
+ */
+@media (min-width: 1024px) {
+  :root {
+    --rail-w: clamp(340px, 26vw, 420px);
+    --gap: clamp(32px, 3.2vw, 64px);
+    --pad-x: clamp(24px, 3vw, 56px);
+    --pad-y: 28px;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+  }
+
+  .page {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: var(--rail-w) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    column-gap: var(--gap);
+    width: 100%;
+    max-width: 1760px;
+    margin: 0 auto;
+    padding: var(--pad-y) var(--pad-x);
+  }
+
+  .has-result .page {
+    padding-bottom: var(--pad-y);
+  }
+
+  /* Room for focus rings inside the scrolling rail. */
+  .rail {
+    grid-column: 1;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    margin: -6px -14px -6px -6px;
+    padding: 6px 14px 6px 6px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+
+  .masthead {
+    max-width: none;
+    margin: 0 0 32px;
+  }
+
+  .brand {
+    font-size: var(--fs-6);
+  }
+
+  .lede {
+    font-size: var(--fs-2);
+  }
+
+  .ask {
+    max-width: none;
+    margin: 0 0 8px;
+  }
+
+  .field .btn {
+    min-width: 6.2em;
+  }
+
+  /* The stage: the sample before the first result, then the text. Both sit right of the rail. */
+  .demo,
+  .wall-box {
+    position: absolute;
+    top: var(--pad-y);
+    bottom: var(--pad-y);
+    left: calc(var(--pad-x) + var(--rail-w) + var(--gap));
+    right: var(--pad-x);
+    width: auto;
+    max-height: none;
+    margin: 0;
+    border-radius: 24px;
+  }
+
+  .demo {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: auto;
+    padding: clamp(32px, 5vw, 96px);
+    box-shadow: none;
+  }
+
+  .demo-layers {
+    max-width: 32em;
+    font-size: var(--fs-4);
+  }
+
+  html[lang="en"] .demo-layers {
+    max-width: 28em;
+  }
+
+  .arriving .wall-box {
+    height: auto;
+  }
+
+  .result {
+    margin: 0;
+  }
+
+  /* Numbers: the count on its own line, the rest two by two. */
+  .stats {
+    position: static;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 24px;
+    margin: 24px 0 0;
+    padding: 22px 0 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 0;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  html[lang="en"] .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stat dd {
+    font-size: var(--fs-4);
+  }
+
+  .stat:nth-child(2) {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+
+  .stat:nth-child(2) dd {
+    font-size: clamp(var(--fs-5), 3.4vw, var(--fs-7));
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  .stat dt {
+    font-size: var(--fs-0);
+  }
+
+  .controls {
+    position: sticky;
+    /* Past the rail's own padding, so nothing scrolling underneath shows above or below it. */
+    top: -6px;
+    bottom: -6px;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    justify-content: stretch;
+    gap: 10px;
+    margin: 20px -6px 0;
+    padding: 6px;
+    border: 0;
+    background: var(--bg);
+  }
+
+  /* Text scrolling under the stuck controls fades out instead of being cut mid-line. */
+  .controls::before,
+  .controls::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    height: 12px;
+    pointer-events: none;
+  }
+
+  .controls::before {
+    bottom: 100%;
+    background: linear-gradient(to top, var(--bg), transparent);
+  }
+
+  .controls::after {
+    top: 100%;
+    background: linear-gradient(to bottom, var(--bg), transparent);
+  }
+
+  /* Both labels fit a 340px rail; if a longer one ever does not, it wraps rather than spilling out. */
+  .controls .big,
+  .controls .ghost {
+    min-width: 0;
+    max-width: none;
+    height: 52px;
+    padding: 0 14px;
+    font-size: 16px;
+    white-space: normal;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  /*
+   * Room for the layers note, so switching to or from the telescopic view, which
+   * has none, does not move what sits below, or the switch itself when the rail
+   * is scrolled to its end. The stack line under it reads the same in both views.
+   */
+  .exact {
+    margin: 12px 0 0;
+  }
+
+  #s-exact {
+    min-height: 2lh;
+  }
+
+  /* Held while the dictionary loads, so the numbers arriving do not push the text down. */
+  #s-stack {
+    min-height: 1lh;
+  }
+
+  .sentence {
+    padding: 22px 36px 18px;
+    font-size: var(--fs-4);
+  }
+
+  .view {
+    padding: 24px 36px 36px;
+  }
+
+  .tail {
+    padding: 0 36px 32px;
+  }
+
+  .ends {
+    margin-top: 40px;
+  }
+
+  .ends h2 {
+    font-size: var(--fs-3);
+  }
+
+  .ends-lede {
+    font-size: var(--fs-0);
+  }
+
+  .cycles li {
+    font-size: var(--fs-1);
+  }
+
+  .share {
+    margin-top: 24px;
+  }
+
+  #share .btn {
+    height: 40px;
+    padding: 0 14px;
+    font-size: var(--fs-1);
+  }
+
+  .footer {
+    max-width: none;
+    margin-top: 48px;
+    font-size: 12px;
+  }
+
+  .dock {
+    grid-column: 1;
+    grid-row: 2;
+    max-height: min(46dvh, 460px);
+    margin-top: 16px;
+    padding: 18px 20px 18px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+  }
+
+  /* Over the rail, never over the text. */
+  .toast {
+    left: calc(max(0px, (100vw - 1760px) / 2) + var(--pad-x) + var(--rail-w) / 2);
+    bottom: 40px;
+    max-width: var(--rail-w);
+  }
+}
+
+/* Focus and jumps land clear of the sticky bars. */
+.page .wall-box {
+  scroll-padding-top: calc(var(--bar-h, 0px) + 8px);
+  scroll-padding-bottom: 12px;
+}
+
+@media (max-width: 1023.98px) {
+  html {
+    scroll-padding-top: calc(var(--stats-h, 0px) + 8px);
+    scroll-padding-bottom: calc(136px + env(safe-area-inset-bottom));
+  }
+
+  /*
+   * The page itself does not anchor its scrolling: it would pick a line deep
+   * inside the text box, and when the box's lazily laid out parts get their
+   * real height the box corrects for it and the page did too, throwing a
+   * just-tapped word off the top of the screen. The body has to say so as
+   * well, or Chrome still anchors on what is inside it.
+   */
+  html,
+  body {
+    overflow-anchor: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .rail {
+    scroll-padding-block: 76px;
+  }
+}
+
+/*
+ * Screen-reader-only text inside the rail would otherwise be positioned
+ * against the page, outside the rail's scrolling, and make the whole page
+ * scroll by however far down the rail it sits. Fixed, it adds no scrolling.
+ */
+@media (min-width: 1024px) {
+  .rail .sr-only {
+    position: fixed;
+    top: 0;
+    left: 0;
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "source": "https://kaikki.org/zhwiktionary/raw-wiktextract-data.jsonl.gz",
+  "sourceLicense": "CC BY-SA 4.0",
+  "dumpDate": "2026-11-02",
+  "dumpFile": "raw-wiktextract-data.jsonl.gz",
+  "dumpSha256": "600f8dd8050369d614cd39c17d12ab24b8ce8b8bf97c7275f424ace0417220ea",
+  "builtAt": "2026-12-04",
+  "converter": "opencc-js 1.4.2 (t→cn for headwords, tw→cn for text)",
+  "limits": {
+    "maxWordLength": 8,
+    "maxDefinitionLength": 48
+  },
+  "counts": {
+    "zhEntries": 289671,
+    "zhWords": 276869,
+    "wordsWithGloss": 71347,
+    "groups": 70751,
+    "definitions": 67963,
+    "aliases": 1583,
+    "mergedTraditional": 83,
+    "droppedUnresolved": 1205,
+    "singleChars": 5890,
+    "headwords": 69546,
+    "dictBytes": 3303384
+  }
+}

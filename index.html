@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>套娃词典</title>
+    <meta
+      name="description"
+      content="输入一句话，点哪个词，它就换成自己的词典释义，释义里的词还能接着点；也可以整句一层层改写。字数精确到个位，词典的尽头是绕圈。"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f2ea" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141317" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://autumnsonsweet.github.io/Unabridged/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://autumnsonsweet.github.io/Unabridged/" />
+    <link rel="alternate" hreflang="en" href="https://autumnsonsweet.github.io/Unabridged/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://autumnsonsweet.github.io/Unabridged/" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="套娃词典" />
+    <meta property="og:title" content="套娃词典" />
+    <meta property="og:description" content="一本越查越厚的词典。" />
+    <meta property="og:url" content="https://autumnsonsweet.github.io/Unabridged/" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:image" content="https://autumnsonsweet.github.io/Unabridged/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="“在吗”改写两遍：2 字变成 12 字，再变成 65 字。" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="套娃词典" />
+    <meta name="twitter:description" content="一本越查越厚的词典。" />
+    <meta name="twitter:image" content="https://autumnsonsweet.github.io/Unabridged/og.png" />
+    <meta name="twitter:image:alt" content="“在吗”改写两遍：2 字变成 12 字，再变成 65 字。" />
+    <script>
+      // Before first paint: whether to point a non-Chinese reader at the English page.
+      ((d) => {
+        const langs = navigator.languages?.length ? navigator.languages : [navigator.language || ""];
+        const zh = langs.some((l) => /^zh/i.test(l));
+        let off = false;
+        try {
+          off = localStorage.getItem("unabridged.hint") === "off";
+        } catch {
+          // storage blocked: the hint shows, and the close button still hides it for this visit
+        }
+        if (!zh && !off) d.dataset.hint = "en";
+      })(document.documentElement);
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#q">跳到输入框</a>
+    <p class="lang-hint" id="lang-hint" lang="en">
+      <span>This page is in Chinese. <a href="./en/" hreflang="en" data-lang-switch>There’s an English version.</a></span>
+      <button type="button" class="lang-hint-close" id="lang-hint-close" aria-label="Dismiss">×</button>
+    </p>
+    <div class="page">
+      <div class="rail" id="rail">
+        <header class="masthead">
+          <div class="brand-row">
+            <h1 class="brand">
+              <svg class="mark" id="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="s-accent" d="M32 16C25 11 15 10 6 12V51C15 49 25 49.5 32 54Z" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path class="s-accent" d="M32 16C39 11 49 10 58 12V51C49 49 39 49.5 32 54Z" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path class="f-accent" d="M45 25.5C42.6 24 39.4 23.7 37 24.3V38C39.4 37.4 42.6 37.7 45 39.2Z"/><path class="f-accent" d="M45 25.5C47.4 24 50.6 23.7 53 24.3V38C50.6 37.4 47.4 37.7 45 39.2Z"/></svg>
+              <span class="name" id="brand-name">套娃词典</span>
+            </h1>
+            <a class="lang-switch" href="./en/" hreflang="en" lang="en" data-lang-switch>English</a>
+          </div>
+          <p class="lede" id="tagline">一本越查越厚的词典。</p>
+        </header>
+
+        <main class="main" id="main">
+          <form class="ask" id="ask" novalidate>
+            <label class="sr-only" for="q">要展开的一句话</label>
+            <div class="field">
+              <input
+                id="q"
+                name="q"
+                type="text"
+                inputmode="text"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                enterkeyhint="go"
+                placeholder="比如：我错了"
+              />
+              <button id="go" class="btn primary" type="submit" aria-describedby="hint" disabled>
+                词典装订中
+              </button>
+            </div>
+            <p class="hint" id="hint" role="status" aria-live="polite"></p>
+            <div class="examples">
+              <span class="examples-label">试试</span>
+              <button type="button" class="chip" data-q="我错了">我错了</button>
+              <button type="button" class="chip" data-q="收到">收到</button>
+              <button type="button" class="chip" data-q="在吗">在吗</button>
+            </div>
+          </form>
+
+          <figure class="demo" id="demo">
+            <div class="layers demo-layers">
+              <section class="layer">
+                <p class="layer-head"><span class="layer-k">第 0 层</span><span class="layer-n">2 字</span></p>
+                <p class="layer-text"><span class="from a" data-from="在">在</span><span class="from b" data-from="吗">吗</span></p>
+              </section>
+              <section class="layer">
+                <p class="layer-head"><span class="layer-k">第 1 层</span><span class="layer-n">24 字</span></p>
+                <p class="layer-text"><span class="from a" data-from="在">处于某个地方或时间；也表示正在进行</span><span class="from b" data-from="吗">表示疑问的语气</span></p>
+              </section>
+              <section class="layer">
+                <p class="layer-head"><span class="layer-k">第 2 层</span><span class="layer-n">182 字</span></p>
+                <p class="layer-text"><span class="from a" data-from="在">地方；处理在指不确定或不想明说的人或事物量词，用于没有专用量词和少数有专用量词的事物区域；地区表示在几个里面选一个一种事物状态发生变化的度量，在物理定义是纯量，相对空间而言，是由过去、现在；表示同样如此显示某种意义动作在进行中，或者状态还在持续事情依序向前推动、办理、举办</span><span class="from b" data-from="吗">显示某种意义令人质疑的问题放在说明性质或范围的词语后面，连接后面的名词；也表示所属说话的口气</span></p>
+              </section>
+            </div>
+          </figure>
+
+          <section class="result" id="result" aria-labelledby="result-title" hidden>
+            <h2 class="sr-only" id="result-title">展开结果</h2>
+            <dl class="stats" id="stats">
+              <div class="stat">
+                <dt>层数</dt>
+                <dd id="s-depth">0</dd>
+              </div>
+              <div class="stat wide">
+                <dt id="s-count-label">字数</dt>
+                <dd id="s-count">0</dd>
+              </div>
+              <div class="stat">
+                <dt>膨胀率</dt>
+                <dd id="s-ratio">0</dd>
+              </div>
+              <div class="stat wide">
+                <dt>按每秒 5 字读完</dt>
+                <dd id="s-time">0 秒</dd>
+              </div>
+            </dl>
+            <div class="controls" id="controls">
+              <fieldset class="view-switch" id="view-switch" aria-label="显示方式">
+                <button type="button" class="seg" data-view="tele" aria-pressed="true">逐词</button>
+                <button type="button" class="seg" data-view="layers" aria-pressed="false">逐层</button>
+              </fieldset>
+              <button type="button" class="btn ghost" id="less">收回一层</button>
+              <button type="button" class="btn primary big" id="more">再展开一层</button>
+            </div>
+            <div class="exact">
+              <p id="s-exact"></p>
+              <p id="s-stack"></p>
+            </div>
+
+            <div class="wall-box" id="wall-box" data-view="tele">
+              <div class="sentence" id="sentence"></div>
+              <div class="view" id="wall"></div>
+              <p class="tail" id="tail" hidden></p>
+            </div>
+
+
+            <section class="ends" aria-labelledby="ends-title">
+              <h2 id="ends-title">词典的尽头</h2>
+              <p class="ends-lede">顺着释义一路查下去，早晚会查回原地。下面是每个词绕回自己的最短路线。</p>
+              <ol class="cycles" id="cycles"></ol>
+            </section>
+
+            <div class="share" id="share">
+              <button type="button" class="btn ghost" id="copy-link">复制链接</button>
+              <button type="button" class="btn ghost" id="copy-text">复制全文</button>
+              <button type="button" class="btn ghost" id="download-text">下载 TXT</button>
+              <button type="button" class="btn ghost" id="make-image">生成图片</button>
+              <p class="file-cap" id="file-cap" hidden></p>
+            </div>
+          </section>
+        </main>
+
+        <footer class="footer">
+          <p>
+            释义来自维基词典（<a href="https://zh.wiktionary.org/" rel="noopener">zh.wiktionary.org</a>）贡献者，经
+            <a href="https://github.com/tatuylonen/wiktextract" rel="noopener">Wiktextract</a> /
+            <a href="https://kaikki.org/zhwiktionary/" rel="noopener">kaikki.org</a> 提取，依
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans" rel="noopener">CC BY-SA 4.0</a>
+            授权。本项目做了繁简转换（OpenCC）、选取义项、格式整理和嵌套展示；改编后的数据同样以 CC BY-SA 4.0 发布。
+          </p>
+          <p>
+            代码以 MIT 协议开源，<a href="https://github.com/AutumnSonsweet/Unabridged" rel="noopener">源码在 GitHub</a>。
+          </p>
+        </footer>
+      </div>
+
+      <aside class="dock" id="dock" aria-label="词条" hidden>
+        <button type="button" class="dock-close" id="dock-close" aria-label="关闭">×</button>
+        <div class="entry" id="entry" aria-live="polite">
+          <h2 class="entry-word" id="entry-word">词条</h2>
+          <p class="entry-def" id="entry-def"></p>
+          <p class="entry-meta" id="entry-meta"></p>
+        </div>
+        <div class="dock-image" id="dock-image" hidden>
+          <h2 class="dock-title">分享图</h2>
+          <img class="dock-img" id="dock-img" alt="" />
+          <div class="dock-actions">
+            <button type="button" class="btn primary" id="dock-download">下载图片</button>
+            <button type="button" class="btn ghost" id="dock-image-close">关闭</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+      <div class="sheet-card">
+        <h2 class="sheet-title" id="sheet-title">分享图</h2>
+        <img class="sheet-img" id="sheet-img" alt="" />
+        <p class="sheet-hint" id="sheet-hint">长按图片保存，或者发给一个不怕字多的朋友。</p>
+        <div class="sheet-actions">
+          <button type="button" class="btn primary" id="sheet-download">下载图片</button>
+          <button type="button" class="btn ghost" id="sheet-close">关闭</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

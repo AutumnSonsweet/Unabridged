@@ -1,0 +1,63 @@
+# Definitions written for this project. Format: word<TAB>definition.
+# They are original text, not taken from any dictionary, released under
+# CC BY-SA 4.0. Each line overrides the entry of the same word in dict.tsv,
+# for common words whose first usable Wiktionary sense reads oddly on its own.
+# The page marks them as "Ours". Keep it under 100 lines.
+of	used to show that something belongs to, comes from, or is part of something else
+you	the person or people being spoken or written to
+# Small everyday words whose entry was grammar jargon or a rare sense
+a	one; used before a noun when it does not matter which one
+an	one; the form of a that is used before a vowel sound
+the	used before a noun to point to a particular one that is already known
+and	used to join words or ideas, adding one to another
+or	used to join two or more choices or possibilities
+to	toward a place, person or state; also put before a verb to name an action
+be	to exist; to have a certain quality, place or identity
+do	to carry out an action; to perform
+from	showing where something starts, comes from or is taken out of
+that	the one there or the one already mentioned; also used to begin a reported statement
+by	through the action or means of; also near or beside
+with	in the company of; having; also using something as a means
+for	meant to be given to or used by; also with the purpose of
+on	resting upon or touching the top of something; also about a subject
+about	on the subject of; also roughly, close to
+over	above or across something; also more than
+any	one or some, no matter which; even a small amount of
+not	used to turn a statement into its opposite
+but	used to add something that differs from what came before; also except
+so	to such a degree; also for that reason
+like	similar to, in the same way as; also to enjoy
+other	different from the one already mentioned; also additional
+certain	particular but not named; also sure, with no doubt
+especially	more than usual or more than others; above all
+etc	and so on; and other things of the same kind
+it	the thing, animal or situation already mentioned or understood
+# Common words in definitions whose entry gave a sense nobody means there
+person	a human being; one man, woman or child
+name	the word or words that a person, place or thing is called by
+contraction	a short form made by joining words and leaving out some letters
+use	to put something to work for a purpose; also the act of doing so
+relate	to be connected with something; also to tell a story
+form	the shape of something; also one version or kind of something
+shape	the outline or form of something
+way	a method of doing something; also a road or path
+consist	to be made up of certain parts
+originate	to begin, or to come from a certain place or source
+derived	coming from or based on something else
+sound	what is heard; vibrations that travel through the air to the ear
+unit	one single thing seen as part of a whole; also a fixed amount used in measuring
+compound	something made of two or more parts; in chemistry, a substance of joined elements
+cell	the smallest living unit of a plant or animal; also a small room
+capital	the city a country or region is governed from; also money used to make more money
+county	a part of a country or state that has its own local government
+english	the language of England, now spoken in many countries; also of or about England
+french	of or about France, its people or its language
+german	of or about Germany, its people or its language
+china	a large country in East Asia; also fine white pottery
+# Words the page otherwise looked up as a shorter word: specie, spell, clip
+species	a group of living things that are alike and can breed with each other
+spelling	the way a word is written with letters
+clipping	a shorter word made by cutting off part of a longer one
+I	the person who is speaking or writing
+Irish	of or about Ireland, its people or its language
+Australia	a large country that is also a continent, south of Asia

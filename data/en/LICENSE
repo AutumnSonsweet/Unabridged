@@ -1,0 +1,32 @@
+Data license for the files in this directory
+============================================
+
+dict.tsv
+--------
+The definitions come from the contributors to the English Wiktionary
+(https://en.wiktionary.org/), extracted by Wiktextract
+(https://github.com/tatuylonen/wiktextract) and published at
+https://kaikki.org/dictionary/English/. They are licensed under the Creative
+Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0).
+
+This project changed the material. It kept one sense per word (the first one
+not marked archaic, obsolete, dated or rare), pointed inflected forms and
+alternative spellings at their base word, removed markup, usage notes and
+examples, turned round brackets inside definitions into square ones, shortened
+definitions longer than 18 words at a clause boundary, lower-cased the first
+letter, and kept only the words that are common in Wiktionary's own definitions
+and examples, plus every word those definitions use. The adapted data in
+dict.tsv is released under the same license, CC BY-SA 4.0.
+
+Every row can be traced back to its Wiktionary page: the first column is the
+page title. Source file, dump date and checksum are recorded in manifest.json.
+
+License text: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+Summary:      https://creativecommons.org/licenses/by-sa/4.0/
+
+supplement.tsv
+--------------
+A short list of definitions written for this project, for common words whose
+first usable Wiktionary sense reads oddly on its own. They are original text,
+not taken from any dictionary, and are released under CC BY-SA 4.0 as well so
+the two files can be used together. The app marks them as “Ours”.

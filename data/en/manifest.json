@@ -1,0 +1,30 @@
+{
+  "source": "https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl.gz",
+  "sourceLicense": "CC BY-SA 4.0",
+  "dumpDate": "2026-10-30",
+  "dumpFile": "kaikki.org-dictionary-English.jsonl.gz",
+  "dumpSha256": "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+  "builtAt": "2026-12-04",
+  "ranking": "word counts in the dump's own glosses and usage examples, inflections added to their base form",
+  "limits": {
+    "maxDefinitionWords": 18,
+    "seed": 60000,
+    "maxDefinitions": 72000
+  },
+  "counts": {
+    "lines": 1499161,
+    "headwords": 1062920,
+    "keys": 1031452,
+    "linksResolved": 451580,
+    "linksFellBack": 36,
+    "dropped": 0,
+    "seeded": 60000,
+    "reachedByDefinitions": 6716,
+    "regularFormsLeftOut": 15088,
+    "definitions": 48857,
+    "links": 2771,
+    "shipped": 51628,
+    "dictBytes": 3120165,
+    "dictGzipBytes": 1174596
+  }
+}

@@ -1,0 +1,45 @@
+Data license for the files in this directory
+============================================
+
+dict.tsv
+--------
+释义来自维基词典（zh.wiktionary.org）贡献者，经 Wiktextract / kaikki.org 提取，
+依 CC BY-SA 4.0 授权。本项目做了繁简转换（OpenCC）、选取义项、格式整理和嵌套展示；
+改编后的数据同样以 CC BY-SA 4.0 发布。
+
+The definitions come from the contributors to the Chinese Wiktionary
+(https://zh.wiktionary.org/), extracted by Wiktextract and published at
+https://kaikki.org/zhwiktionary/. They are licensed under the Creative Commons
+Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0).
+
+This project changed the material: it kept one sense per word, converted
+traditional characters to simplified with OpenCC, resolved cross-references,
+and removed markup, numbering and examples. The adapted data in dict.tsv is
+released under the same license, CC BY-SA 4.0.
+
+Every row can be traced back to its Wiktionary page: the third column, when
+present, names the source page; otherwise the page is the word itself.
+Source file, dump date and checksum are recorded in manifest.json.
+
+License text: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+Summary:      https://creativecommons.org/licenses/by-sa/4.0/
+
+supplement.tsv
+--------------
+A short list of definitions written for this project, for common words whose
+Wiktionary entry had nothing usable, or only an archaic or dialect sense. They are original text, not taken from
+any dictionary, and are released under CC BY-SA 4.0 as well so the two files
+can be used together. The app marks them as “本项目补充”.
+
+manifest.json
+-------------
+Build metadata. No creative content.
+
+OpenCC
+------
+Traditional-to-simplified conversion was done at build time with opencc-js
+(MIT License, Copyright (c) 2020-2021 The nk2028 Project), whose conversion
+tables come from the OpenCC project's data and are distributed under the
+Apache License 2.0 (https://github.com/nk2028/opencc-data). Neither the
+library nor its tables are shipped in this directory or in the web app; only
+the converted text is.

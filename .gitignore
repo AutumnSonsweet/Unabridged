@@ -1,0 +1,39 @@
+# dependencies and build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# env and secrets
+.env*
+
+# raw dictionary dump and other caches
+.cache/
+*.jsonl
+*.jsonl.gz
+
+# test artifacts
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+coverage/
+lighthouse*.html
+lighthouse*.json
+*.lighthouse.*
+
+# editors and OS
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# logs
+*.log
+npm-debug.log*
+
+# keep the small test fixture
+!tests/fixtures/*.jsonl

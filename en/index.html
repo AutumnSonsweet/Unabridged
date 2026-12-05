@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Unabridged</title>
+    <meta
+      name="description"
+      content="Type a sentence and tap any word: it turns into its dictionary definition, and the words of that open in turn. Or rewrite the whole sentence layer by layer. Exact word counts, and the loops at the bottom of the dictionary."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f2ea" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141317" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://autumnsonsweet.github.io/Unabridged/en/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://autumnsonsweet.github.io/Unabridged/" />
+    <link rel="alternate" hreflang="en" href="https://autumnsonsweet.github.io/Unabridged/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://autumnsonsweet.github.io/Unabridged/" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Unabridged" />
+    <meta property="og:title" content="Unabridged" />
+    <meta property="og:description" content="A dictionary that gets thicker the more you look up." />
+    <meta property="og:url" content="https://autumnsonsweet.github.io/Unabridged/en/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="zh_CN" />
+    <meta property="og:image" content="https://autumnsonsweet.github.io/Unabridged/en/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="“Fine”, rewritten twice: 1 word becomes 3, then 28." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Unabridged" />
+    <meta name="twitter:description" content="A dictionary that gets thicker the more you look up." />
+    <meta name="twitter:image" content="https://autumnsonsweet.github.io/Unabridged/en/og.png" />
+    <meta name="twitter:image:alt" content="“Fine”, rewritten twice: 1 word becomes 3, then 28." />
+  </head>
+  <body>
+    <a class="skip" href="#q">Skip to the input</a>
+    <div class="page">
+      <div class="rail" id="rail">
+        <header class="masthead">
+          <div class="brand-row">
+            <h1 class="brand">
+              <svg class="mark" id="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="s-accent" d="M32 16C25 11 15 10 6 12V51C15 49 25 49.5 32 54Z" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path class="s-accent" d="M32 16C39 11 49 10 58 12V51C49 49 39 49.5 32 54Z" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path class="f-accent" d="M45 25.5C42.6 24 39.4 23.7 37 24.3V38C39.4 37.4 42.6 37.7 45 39.2Z"/><path class="f-accent" d="M45 25.5C47.4 24 50.6 23.7 53 24.3V38C50.6 37.4 47.4 37.7 45 39.2Z"/></svg>
+              <span class="name" id="brand-name">Unabridged</span>
+            </h1>
+            <a class="lang-switch" href="../" hreflang="zh-CN" lang="zh-CN" data-lang-switch>中文</a>
+          </div>
+          <p class="lede" id="tagline">A dictionary that gets thicker the more you look up.</p>
+        </header>
+
+        <main class="main" id="main">
+          <form class="ask" id="ask" novalidate>
+            <label class="sr-only" for="q">A sentence to expand</label>
+            <div class="field">
+              <input
+                id="q"
+                name="q"
+                type="text"
+                inputmode="text"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                enterkeyhint="go"
+                placeholder="e.g. I’m sorry"
+              />
+              <button id="go" class="btn primary" type="submit" aria-describedby="hint" disabled>Loading</button>
+            </div>
+            <p class="hint" id="hint" role="status" aria-live="polite"></p>
+            <div class="examples">
+              <span class="examples-label">Try</span>
+              <button type="button" class="chip" data-q="I'm sorry">I’m sorry</button>
+              <button type="button" class="chip" data-q="Got it">Got it</button>
+              <button type="button" class="chip" data-q="You up?">You up?</button>
+              <button type="button" class="chip" data-q="No worries">No worries</button>
+            </div>
+          </form>
+
+          <figure class="demo" id="demo">
+            <div class="layers demo-layers">
+              <section class="layer">
+                <p class="layer-head"><span class="layer-k">Layer 0</span><span class="layer-n">1 word</span></p>
+                <p class="layer-text"><span class="from a" data-from="Fine">Fine</span></p>
+              </section>
+              <section class="layer">
+                <p class="layer-head"><span class="layer-k">Layer 1</span><span class="layer-n">3 words</span></p>
+                <p class="layer-text"><span class="from a" data-from="Fine">of superior quality</span></p>
+              </section>
+              <section class="layer">
+                <p class="layer-head"><span class="layer-k">Layer 2</span><span class="layer-n">39 words</span></p>
+                <p class="layer-text"><span class="from a" data-from="Fine">used to show that something belongs to, comes from, or is part of something else higher in rank, status, or quality the kind, condition, and/or the set of characteristics of something, as opposed to the quantity of something</span></p>
+              </section>
+            </div>
+          </figure>
+
+          <section class="result" id="result" aria-labelledby="result-title" hidden>
+            <h2 class="sr-only" id="result-title">Result</h2>
+            <dl class="stats" id="stats">
+              <div class="stat">
+                <dt>Depth</dt>
+                <dd id="s-depth">0</dd>
+              </div>
+              <div class="stat wide">
+                <dt id="s-count-label">Words</dt>
+                <dd id="s-count">0</dd>
+              </div>
+              <div class="stat">
+                <dt>Growth</dt>
+                <dd id="s-ratio">0</dd>
+              </div>
+              <div class="stat wide">
+                <dt>At 238 words a minute</dt>
+                <dd id="s-time">0 seconds</dd>
+              </div>
+              <div class="stat wide">
+                <dt>Of Moby-Dick</dt>
+                <dd id="s-book">none</dd>
+              </div>
+            </dl>
+            <div class="controls" id="controls">
+              <fieldset class="view-switch" id="view-switch" aria-label="Display">
+                <button type="button" class="seg" data-view="tele" aria-pressed="true">Word by word</button>
+                <button type="button" class="seg" data-view="layers" aria-pressed="false">Layer by layer</button>
+              </fieldset>
+              <button type="button" class="btn ghost" id="less">One layer back</button>
+              <button type="button" class="btn primary big" id="more">One layer deeper</button>
+            </div>
+            <div class="exact">
+              <p id="s-exact"></p>
+              <p id="s-stack"></p>
+            </div>
+
+            <div class="wall-box" id="wall-box" data-view="tele">
+              <div class="sentence" id="sentence"></div>
+              <div class="view" id="wall"></div>
+              <p class="tail" id="tail" hidden></p>
+            </div>
+
+
+            <section class="ends" aria-labelledby="ends-title">
+              <h2 id="ends-title">The bottom of the dictionary</h2>
+              <p class="ends-lede">
+                Follow the definitions long enough and you end up where you started. Here is the shortest way back for
+                each word.
+              </p>
+              <ol class="cycles" id="cycles"></ol>
+            </section>
+
+            <div class="share" id="share">
+              <button type="button" class="btn ghost" id="copy-link">Copy link</button>
+              <button type="button" class="btn ghost" id="copy-text">Copy text</button>
+              <button type="button" class="btn ghost" id="download-text">Download .txt</button>
+              <button type="button" class="btn ghost" id="make-image">Make an image</button>
+              <p class="file-cap" id="file-cap" hidden></p>
+            </div>
+          </section>
+        </main>
+
+        <footer class="footer">
+          <p>
+            Definitions are by the contributors to English Wiktionary (<a href="https://en.wiktionary.org/" rel="noopener"
+              >en.wiktionary.org</a
+            >), extracted with <a href="https://github.com/tatuylonen/wiktextract" rel="noopener">Wiktextract</a> and
+            published by <a href="https://kaikki.org/dictionary/English/" rel="noopener">kaikki.org</a>, used under
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>. We kept one sense
+            per word, sent forms like “went” to their base word, shortened long definitions and nest them; the adapted
+            data is released under CC BY-SA 4.0 as well.
+          </p>
+          <p>
+            Reading time assumes 238 words a minute, the average for silent reading found by Brysbaert (2019). Moby-Dick
+            is 212,552 words by this page’s count of the Project Gutenberg text. The code is MIT licensed and
+            <a href="https://github.com/AutumnSonsweet/Unabridged" rel="noopener">on GitHub</a>.
+          </p>
+        </footer>
+      </div>
+
+      <aside class="dock" id="dock" aria-label="Dictionary entry" hidden>
+        <button type="button" class="dock-close" id="dock-close" aria-label="Close">×</button>
+        <div class="entry" id="entry" aria-live="polite">
+          <h2 class="entry-word" id="entry-word">Entry</h2>
+          <p class="entry-def" id="entry-def"></p>
+          <p class="entry-meta" id="entry-meta"></p>
+        </div>
+        <div class="dock-image" id="dock-image" hidden>
+          <h2 class="dock-title">Share image</h2>
+          <img class="dock-img" id="dock-img" alt="" />
+          <div class="dock-actions">
+            <button type="button" class="btn primary" id="dock-download">Download</button>
+            <button type="button" class="btn ghost" id="dock-image-close">Close</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+      <div class="sheet-card">
+        <h2 class="sheet-title" id="sheet-title">Share image</h2>
+        <img class="sheet-img" id="sheet-img" alt="" />
+        <p class="sheet-hint" id="sheet-hint">Press and hold to save it, or send it to someone who likes to read.</p>
+        <div class="sheet-actions">
+          <button type="button" class="btn primary" id="sheet-download">Download</button>
+          <button type="button" class="btn ghost" id="sheet-close">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/main-en.ts"></script>
+  </body>
+</html>
